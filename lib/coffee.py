@@ -16,16 +16,17 @@ class Coffee:
         else:
             print("Size must be Small, Medium, or Large")
 
+    @property
+    def price(self):
+        return self._price
+
+    @price.setter
+    def price(self, value):
+        if value >= 0:
+            self._price = value
+        else:
+            print("Price must be a positive value")
+
     def tip(self):
         print("This coffee is great, here's a tip!")
         self.price += 1.00
-
-
-coffee = Coffee("Medium", 150)
-
-print(coffee.size)
-print(coffee.price)
-
-coffee.tip()
-
-print(coffee.price)
